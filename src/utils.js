@@ -13,17 +13,13 @@ export const waLink = (phone, text) =>
   `https://wa.me/${String(phone).replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 
 // Un turno ocupa el horario si está confirmado, o pendiente y dentro del tiempo de reserva.
-export const holds = (t) =>
-  t.status === "confirmado" ||
-  (t.status === "pendiente" && Date.now() - t.createdAt < CFG.holdHours * 36e5);
-
+export const holds = (t) => t.status === "confirmado";
 export const isBusy = (turnos, date, time, ignoreId) =>
   turnos.some((t) => t.id !== ignoreId && t.date === date && t.time === time && holds(t));
 
 // Horas del día: domingo siempre cerrado; las excepciones pisan el horario base.
 export const hoursFor = (date, exc) => {
   const dow = toDate(date).getDay();
-  if (dow === 0) return [];
   const e = exc[date];
   if (e) return e.closed ? [] : e.hours;
   return CFG.schedule[dow];

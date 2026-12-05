@@ -34,16 +34,23 @@ export default function ClientView({ turnos, exc, reload }) {
 
   const send = async () => {
     if (!f.name.trim() || !f.phone.trim()) return setMsg("Completá nombre y teléfono.");
-    const fresh = await api.listTurnos(); // chequeo final contra datos actuales
+    const fresh = await api.listBusy();
     if (isBusy(fresh, day, time)) { await reload(); setTime(null); return setMsg("Ese horario se acaba de ocupar. Elegí otro."); }
-    await api.createTurno({ date: day, time, name: f.name.trim(), phone: f.phone.trim(), service: f.service });
+    try {
+      await api.createTurno({ date: day, time, name: f.name.trim(), phone: f.phone.trim(), service: f.service });
+    } catch (e) {
+      if (String(e.message).includes("limite")) return setMsg("Ya tenés pedidos pendientes. Esperá la confirmación o escribinos por WhatsApp.");
+      await reload(); setTime(null);
+      return setMsg(String(e.message).includes("ocupado") ? "Ese horario se acaba de ocupar. Elegí otro." : "No se pudo enviar el pedido. Probá de nuevo.");
+      
+    }
     location.href = waLink(CFG.phone, `Hola, quiero pedir turno el ${nice(day, time)} para ${f.service}. Soy ${f.name.trim()}.`);
   };
 
   return (
     <>
       <img src="/logo.jpg" alt={CFG.salon} className="logo" />
-      <p className="s">Elegí un día y un horario. Tu pedido se envía por WhatsApp y te confirmamos el turno.</p>
+      <p className="s">Elegí un día y un horario. Tu pedido se envía por WhatsApp y el turno queda reservado cuando lo confirmemos.</p>
       <div className="nav">
         <button disabled={off < 1} onClick={() => { setOff(off - 1); setDay(null); setTime(null); }}>←</button>
         <b>{MN[month.getMonth()]}</b>
