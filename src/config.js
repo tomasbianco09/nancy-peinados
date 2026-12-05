@@ -8,9 +8,7 @@ const H = slots(9, 18, 30); // de 9:00 a 18:00, cada 30 minutos
 
 export const CFG = {
   salon: "Peluquería",
-  phone: "5491100000000",
-  adminPin: "1234",
-  holdHours: 12,
+  phone: "+54 9 2612 55-3826",
   monthsAhead: 3,
   services: ["Corte", "Color", "Mechas", "Brushing", "Peinado", "Tratamiento"],
   prices: [

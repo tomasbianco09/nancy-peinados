@@ -36,7 +36,7 @@ export default function Admin({ turnos, exc, reload, session }) {
         </div>
       </>
     );
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString("en-CA");
   const pend = turnos.filter((t) => t.status === "pendiente").sort(byDate);
   const conf = turnos.filter((t) => t.status === "confirmado" && t.date >= today).sort(byDate);
   const diaLabel = (d) => { const x = toDate(d); return `${DN[x.getDay()]} ${x.getDate()}/${x.getMonth() + 1}`; };
@@ -120,7 +120,10 @@ export default function Admin({ turnos, exc, reload, session }) {
           <b>{nice(t.date, t.time)}</b><br />{t.name} · {t.phone} · {t.service}
 
           <div className="b">
-            <button className="p" disabled={turnos.some((o) => o.id !== t.id && o.date === t.date && o.time === t.time && o.status === "confirmado")}>Confirmar</button>
+            <button className="p" onClick={() => confirmar(t)}
+              disabled={turnos.some((o) => o.id !== t.id && o.date === t.date && o.time === t.time && o.status === "confirmado")}>
+              Confirmar
+            </button>
             <button onClick={() => otro(t)}>Ofrecer otro horario</button>
             <button onClick={() => window.confirm("¿Rechazar?") && upd(t, "rechazado")}>Rechazar</button>
           </div>
