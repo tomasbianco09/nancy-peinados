@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">NA — favicon circular</title>
+  <!-- El fondo existe únicamente dentro del círculo: fuera queda transparente. -->
+  <defs>
+    <clipPath id="round">
+      <circle cx="256" cy="256" r="244"/>
+    </clipPath>
+  </defs>
+  <circle cx="256" cy="256" r="242" fill="#FCE8E0" stroke="#080808" stroke-width="3"/>
+  <g clip-path="url(#round)">
+    <g fill="#080808" font-family="Bodoni 72, Didot, 'Times New Roman', serif" font-style="italic" font-weight="600">
+      <text x="128" y="270" font-size="166">N</text>
+      <text x="238" y="306" font-size="156">A</text>
+    </g>
+    <!-- Ramita botánica contenida dentro del círculo -->
+    <g fill="none" stroke="#080808" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M258 414 C302 393 342 367 386 326 C407 307 423 285 437 263" stroke-width="2.8"/>
+      <path d="M310 390 C298 370 301 352 317 337 C326 359 323 377 310 390Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M317 337 C315 357 312 374 310 390" stroke-width="1.1"/>
+      <path d="M345 367 C339 346 347 328 367 315 C367 338 359 355 345 367Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M367 315 C359 335 352 352 345 367" stroke-width="1.1"/>
+      <path d="M377 336 C394 317 414 312 433 320 C416 336 396 342 377 336Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M433 320 C413 326 394 332 377 336" stroke-width="1.1"/>
+      <path d="M398 326 C400 305 413 290 433 284 C426 305 414 319 398 326Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M433 284 C419 300 408 314 398 326" stroke-width="1.1"/>
+      <path d="M281 403 C266 389 261 372 269 354 C284 370 288 388 281 403Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M269 354 C275 373 279 390 281 403" stroke-width="1.1"/>
+      <path d="M359 359 C377 356 391 365 400 382 C381 381 367 372 359 359Z" fill="#FCE8E0" stroke-width="1.8"/>
+      <path d="M400 382 C384 372 371 364 359 359" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>
