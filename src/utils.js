@@ -9,9 +9,22 @@ export const nice = (date, time) => {
   const d = toDate(date);
   return `${DN[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1} a las ${time}`;
 };
-export const waLink = (phone, text) =>
-  `https://wa.me/${String(phone).replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
+// Deja el número listo para WhatsApp (549 + área + número). Devuelve null si no es válido.
+export const normalizePhone = (raw) => {
+  let d = String(raw).replace(/\D/g, "").replace(/^00/, "");
+  if (d.startsWith("54")) d = d.slice(2);                    // saca el código de país
+  if (d.startsWith("9") && d.length === 11) d = d.slice(1);  // saca el 9 de celular
+  d = d.replace(/^0/, "");                                   // saca el 0 del código de área
+  if (d.length === 12) {                                     // saca el 15 (área + 15 + número)
+    for (const a of [2, 3, 4]) {
+      if (d.slice(a, a + 2) === "15") { d = d.slice(0, a) + d.slice(a + 2); break; }
+    }
+  }
+  return d.length === 10 ? "549" + d : null;
+};
 
+export const waLink = (phone, text) =>
+  `https://wa.me/${normalizePhone(phone) ?? String(phone).replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 // Un turno ocupa el horario si está confirmado, o pendiente y dentro del tiempo de reserva.
 export const holds = (t) => t.status === "confirmado";
 export const isBusy = (turnos, date, time, ignoreId) =>
