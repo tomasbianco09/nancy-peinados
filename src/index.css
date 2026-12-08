@@ -325,3 +325,11 @@ button:not(:disabled):active {
 .actions button {
     flex: 1
 }
+
+.consulta {
+    text-align: center
+}
+
+.consulta .btn {
+    display: inline-block
+}

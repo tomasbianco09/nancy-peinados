@@ -11,14 +11,6 @@ export const CFG = {
   phone: "+54 9 2612 55-3826",
   monthsAhead: 3,
   services: ["Corte", "Color", "Mechas", "Brushing", "Peinado", "Tratamiento"],
-  prices: [
-    { name: "Corte", price: 12000 },
-    { name: "Brushing", price: 9000 },
-    { name: "Peinado", price: 15000, from: true },
-    { name: "Tratamiento", price: 18000, from: true },
-    { name: "Color / tintura", consult: true },
-    { name: "Mechas", consult: true },
-  ],
   schedule: { 0: [], 1: [], 2: H, 3: H, 4: H, 5: H, 6: H },
 };
 
