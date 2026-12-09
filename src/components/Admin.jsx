@@ -161,15 +161,19 @@ export default function Admin({ turnos, exc, reload, session }) {
         </div>
       )}
 
-      <h2>Pendientes ({pend.length})</h2>
+            <h2 className="sec">Pendientes <span className="count">{pend.length}</span></h2>
       {pend.map((t) => (
-        <div className="card" key={t.id}>
-          <b>{nice(t.date, t.time)}</b>
-          <br />
-          {t.name} · {t.phone} · {t.service}
-          <div className="b">
+        <div className="tcard" key={t.id}>
+          <div className="when">
+            <span className="day">{diaLabel(t.date)}</span>
+            <span className="hour">{t.time}</span>
+          </div>
+          <div className="who">{t.name}</div>
+          <div className="meta">{t.service}</div>
+          <div className="meta">{t.phone}</div>
+          <div className="acts">
             <button
-              className="p"
+              className="p big"
               onClick={() => confirmar(t)}
               disabled={turnos.some(
                 (o) => o.id !== t.id && o.date === t.date && o.time === t.time && o.status === "confirmado"
@@ -177,28 +181,35 @@ export default function Admin({ turnos, exc, reload, session }) {
             >
               Confirmar
             </button>
-            <button onClick={() => otro(t)}>Ofrecer otro horario</button>
-            <button onClick={() => window.confirm("¿Rechazar?") && upd(t, "rechazado")}>Rechazar</button>
+            <button onClick={() => otro(t)}>Otro horario</button>
+            <button className="danger" onClick={() => window.confirm("¿Rechazar?") && upd(t, "rechazado")}>
+              Rechazar
+            </button>
           </div>
         </div>
       ))}
-      {!pend.length && <p className="s">No hay pedidos pendientes.</p>}
+      {!pend.length && <p className="empty">No hay pedidos pendientes.</p>}
 
-      <h2>Confirmados ({conf.length})</h2>
+      <h2 className="sec">Confirmados <span className="count">{conf.length}</span></h2>
       {Object.entries(porDia).map(([d, lista]) => (
-        <div className="card" key={d}>
-          <b>{diaLabel(d)}</b>
+        <div className="tcard" key={d}>
+          <div className="dayhead">{diaLabel(d)}</div>
           {lista.map((t) => (
-            <div className="row" key={t.id}>
-              <b>{t.time}</b> · {t.name} · {t.phone} · {t.service}
-              <div className="b">
-                <button onClick={() => window.confirm("¿Cancelar turno?") && upd(t, "cancelado")}>Cancelar</button>
-              </div>
+            <div className="crow" key={t.id}>
+              <span className="hour">{t.time}</span>
+              <span>
+                <b>{t.name}</b>
+                <br />
+                <span className="meta">{t.service} · {t.phone}</span>
+              </span>
+              <button className="link" onClick={() => window.confirm("¿Cancelar turno?") && upd(t, "cancelado")}>
+                Cancelar
+              </button>
             </div>
           ))}
         </div>
       ))}
-      {!conf.length && <p className="s">Sin turnos confirmados.</p>}
+      {!conf.length && <p className="empty">Sin turnos confirmados.</p>}
     </>
   );
 }

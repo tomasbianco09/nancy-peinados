@@ -6,7 +6,7 @@ export const p2 = (n) => String(n).padStart(2, "0");
 export const ds = (d) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
 export const toDate = (s) => new Date(s + "T12:00");
 export const nice = (date, time) => {
-  const d = toDate(date);
+  const d = toDate(date);slotsFor
   return `${DN[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1} a las ${time}`;
 };
 // Deja el número listo para WhatsApp (549 + área + número). Devuelve null si no es válido.

@@ -3,7 +3,7 @@ import { api } from "../api";
 import { CFG } from "../config";
 import Calendar from "./Calendar";
 import Prices from "./Prices";
-import { MN, hoursFor, isBusy, nice, slotsFor, waLink, normalizePhone } from "../utils";
+import { hoursFor, isBusy, nice, slotsFor, waLink, normalizePhone } from "../utils";
 
 export default function ClientView({ turnos, exc, reload }) {
   const [off, setOff] = useState(0);
@@ -66,41 +66,55 @@ export default function ClientView({ turnos, exc, reload }) {
 
   return (
     <>
-      <img src="/logo.jpg" alt={CFG.salon} className="logo" />
-      <p className="s">
-        Elegí un día y un horario. Tu pedido se envía por WhatsApp y el turno queda reservado cuando lo confirmemos.
+      <header className="brand">
+        <img src="/logo.jpg" alt="" className="logo" />
+        <h1>{CFG.salon}</h1>
+        <p className="slogan">{CFG.slogan}</p>
+      </header>
+
+      <p className="hours">
+        Atendemos martes a viernes de 10 a 12 y de 16 a 19:30
+        <br />
+        Sábados de 9 a 16
       </p>
 
-      <div className="nav">
-        <button disabled={off < 1} onClick={() => { setOff(off - 1); setDay(null); setTime(null); }}>←</button>
-        <b>{MN[month.getMonth()]}</b>
-        <button disabled={off >= CFG.monthsAhead} onClick={() => { setOff(off + 1); setDay(null); setTime(null); }}>→</button>
-      </div>
+      <p className="s note">El turno queda reservado cuando lo confirmemos.</p>
+
+      <h2 className="step"><span>1</span>Seleccione la fecha de su turno</h2>
 
       <Calendar
         month={month}
         selected={day}
         status={status}
         onSelect={(d) => { setDay(d); setTime(null); setMsg(""); }}
+        onPrev={() => { setOff(off - 1); setDay(null); setTime(null); }}
+        onNext={() => { setOff(off + 1); setDay(null); setTime(null); }}
+        canPrev={off > 0}
+        canNext={off < CFG.monthsAhead}
       />
 
       {day && (
-        <div className="slots" ref={slotsRef} key={day}>
-          {slotsFor(day, turnos, exc).map((s) => (
-            <button
-              key={s.time}
-              disabled={!s.free}
-              onClick={() => setTime(s.time)}
-              className={!s.free ? "x" : time === s.time ? "t sel" : "t"}
-            >
-              {s.time}
-            </button>
-          ))}
-        </div>
-      )}
+  <div ref={slotsRef} key={day}>
+    <h2 className="step"><span>2</span>Seleccione el horario</h2>
+    <div className="slots card">
+      {slotsFor(day, turnos, exc).map((s) => (
+        <button
+          key={s.time}
+          disabled={!s.free}
+          onClick={() => setTime(s.time)}
+          className={!s.free ? "x" : time === s.time ? "t sel" : "t"}
+        >
+          {s.time}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
 
       {time && (
         <div className="card" ref={formRef}>
+  <h2 className="step"><span>3</span>Complete sus datos</h2>
+  <b>{nice(day, time)}</b>
           <b>{nice(day, time)}</b>
           <label>Nombre y apellido</label>
           <input value={f.name} onChange={set("name")} autoComplete="name" />
